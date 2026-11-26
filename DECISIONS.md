@@ -20,3 +20,20 @@ Public for portfolio visibility. MIT so that others may legally reuse the code.
 ## D-005: Venv invoked by path, not activated (2026-11-26)
 PowerShell execution policy can block Activate.ps1. Calling
 .venv\Scripts\python.exe directly works regardless.
+
+## D-006: Immutable, self-validating configuration objects (2026-11-26)
+Configurations are frozen dataclasses validated in __post_init__. An invalid
+configuration cannot exist, and a configuration fully determines its output,
+which is the basis for reproducible experiments and for saving them later.
+
+## D-007: Frequency must be strictly below Nyquist (2026-11-26)
+At exactly sample_rate / 2 the sampled amplitude depends on phase (a zero-phase
+sine samples to all zeros). Such configurations are rejected instead of
+producing a misleading signal.
+
+## D-008: Sample times computed from integer indices (2026-11-26)
+t = n / sample_rate with n from an integer range. np.arange with a floating-point
+step has an ambiguous length and accumulates rounding error.
+
+## D-009: Plain ValueError for invalid input (2026-11-26)
+No custom exception hierarchy until there is a concrete need to distinguish errors.
