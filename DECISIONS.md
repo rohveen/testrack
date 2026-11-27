@@ -37,3 +37,22 @@ step has an ambiguous length and accumulates rounding error.
 
 ## D-009: Plain ValueError for invalid input (2026-11-26)
 No custom exception hierarchy until there is a concrete need to distinguish errors.
+
+## D-010: Analysis measures exactly the samples given (2026-11-27)
+No windowing, trimming or periodicity assumption. A record that does not span
+whole cycles gives a different RMS than the underlying sine, and that is a
+property of the record. Integer-period measurement may be added later as an
+explicit option.
+
+## D-011: RMS is true RMS (2026-11-27)
+rms = sqrt(mean(x**2)) and includes DC, like a true-RMS meter in DC-coupled mode.
+An AC-only variant (mean removed) would be a separate function.
+
+## D-012: Peak means largest magnitude (2026-11-27)
+peak = max(|x|). Peak-to-peak = max(x) - min(x). Fixed here because "peak" is
+ambiguous between maximum and largest magnitude.
+
+## D-013: Strict record validation, plain float results (2026-11-27)
+Records must be 1-D, non-empty and finite, otherwise ValueError, because a NaN
+would silently corrupt max, mean and every derived value. Results are Python
+floats so they serialise consistently when saved.

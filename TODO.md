@@ -1,10 +1,11 @@
 # TODO
 
 ## Next
-- M2: signal analysis (RMS, peak, peak-to-peak) with analytical tests
+- M3: simulated oscilloscope acquisition and waveform record type
 
 ## Later
 - Additional waveforms (square and others), optional DC offset
+- AC-coupled RMS as a separate function (true RMS currently includes DC)
 - Wrap the generator in the common instrument interface
 
 ## Known issues

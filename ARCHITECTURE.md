@@ -1,10 +1,12 @@
 # Architecture
 
-Status: early. One component exists: the signal generator (sine only).
+Status: early. Two components exist: the signal generator (sine only) and basic
+signal analysis. Both are plain functions over NumPy arrays.
 
 ## Layout
 - src/testrack/: the package (src layout)
 - src/testrack/signal_generator.py: SineConfig and generate_sine
+- src/testrack/signal_analysis.py: rms, peak, peak_to_peak
 - tests/: pytest tests
 
 ## Implemented
@@ -21,11 +23,24 @@ Status: early. One component exists: the signal generator (sine only).
   The generator is currently a standalone function, not yet an instrument.
 - Simulated output only. Nothing is validated against physical hardware.
 
+### Signal analysis (src/testrack/signal_analysis.py)
+- rms(samples): true RMS, sqrt(mean(x**2)), includes any DC component.
+- peak(samples): largest magnitude, max(|x|).
+- peak_to_peak(samples): max(x) - min(x).
+- Input: any array-like of numbers that is 1-D, non-empty and finite, otherwise
+  ValueError. All results are plain Python floats, in volts.
+- Each function measures exactly the samples given. No windowing, trimming or
+  periodicity assumption. RMS of a sine equals A / sqrt(2) only over whole cycles.
+- Takes bare arrays. A waveform type carrying the sample rate is planned with the
+  oscilloscope (M3).
+- Validation: analytical cases (whole-cycle sine, constants, sine plus DC offset,
+  a hand-calculated 5-sample partial-cycle record).
+
 ## Planned components
 - Instrument core: common interface, identification, connect/disconnect, configuration, errors
 - Oscilloscope: simulated acquisition (sampling frequency, record length)
 - Experiment engine: experiment definitions, execution, status, reproducibility
-- Signal analysis: RMS, peak, peak-to-peak, frequency estimate, FFT
+- Signal analysis, remaining: frequency estimate, FFT and spectral analysis
 - Data manager: configurations, measurement records, metadata, export/import
 - Reporting: summaries, graphs, reports
 
