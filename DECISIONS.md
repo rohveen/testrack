@@ -76,3 +76,27 @@ instrument core, not patched now.
 ## D-017: Ideal oscilloscope, aliasing allowed (2026-11-30)
 No noise, quantisation, bandwidth limit, vertical range or trigger. The scope does
 not enforce Nyquist, because real scopes alias. A test pins the aliasing behaviour.
+
+## D-018: Experiment definitions are pure data, measurements referenced by name (2026-11-30)
+A definition holds configs and measurement names, never function objects, so it
+can be written to a file and rerun in M5. The MEASUREMENTS registry maps names
+to analysis functions. Its names are a file-format contract and must not change
+without a migration.
+
+## D-019: Failures are captured in the result (2026-11-30)
+run_experiment catches Exception at the engine boundary and returns a FAILED
+result recording "TypeName: message". This is the only broad catch in the
+project, justified because a runner must report a failed run, and later a failed
+instrument, without crashing a batch. The type is recorded so nothing is hidden,
+and BaseException (Ctrl+C, SystemExit) still propagates. A failed result keeps the
+waveform if acquisition succeeded and discards partial measurements. Invalid
+arguments to run_experiment itself still raise, since that is a caller bug.
+
+## D-020: No timestamps or run metadata in the result (2026-11-30)
+A wall-clock time would make two runs of the same definition differ.
+Determinism is a tested property. Run metadata belongs to the data manager (M5).
+
+## D-021: Hardwired pipeline until the vertical slice is complete (2026-11-30)
+M4 connects the sine source to the oscilloscope directly. A common instrument
+interface is deferred until M5 completes the slice, so that the interface is
+designed from two concrete uses instead of guessed.
