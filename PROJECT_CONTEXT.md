@@ -11,20 +11,20 @@ in Python, as a tested and documented portfolio project.
 - Local path: C:\dev\testrack
 - Environment: Windows 11, Python 3.13, virtual environment in .venv
 - Implemented: sine signal generator, signal analysis (rms, peak, peak_to_peak),
-  Waveform record type, ideal simulated oscilloscope, and the experiment engine
-  (ExperimentDefinition, run_experiment, ExperimentResult). The vertical slice
-  runs end to end in memory. All components validate their inputs.
-- Tests: 99 passing (1 smoke, 22 generator, 22 analysis, 13 waveform,
-  18 oscilloscope, 23 experiment).
+  Waveform record type, ideal simulated oscilloscope, the experiment engine, and
+  the data manager (save, load, reproduce, JSON schema version 1). The first
+  vertical slice is complete and runs from Python code.
+- Tests: 136 passing (1 smoke, 22 generator, 22 analysis, 13 waveform,
+  18 oscilloscope, 23 experiment, 37 data manager).
+- Not yet available: command-line interface, example script, plots, FFT.
 
 ## Stack
 Python, NumPy, pytest. Matplotlib is added when plotting is first needed.
 Standard library first. No other dependencies without a documented reason.
 
 ## Next task
-M5: save and reproduce an experiment. Serialise an ExperimentDefinition and its
-result to a file, load the definition back, rerun it and check that the new
-result matches the saved one.
+M6: usability. A runnable example script, a README usage section, and the first
+plot (adds Matplotlib as the first optional dependency).
 
 ## How to resume
 Run the setup steps in README.md, then run pytest. All tests must pass.

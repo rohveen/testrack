@@ -100,3 +100,36 @@ Determinism is a tested property. Run metadata belongs to the data manager (M5).
 M4 connects the sine source to the oscilloscope directly. A common instrument
 interface is deferred until M5 completes the slice, so that the interface is
 designed from two concrete uses instead of guessed.
+
+## D-022: JSON from the standard library, pickle rejected (2026-11-30)
+Experiment files are JSON. Loading a pickle can execute arbitrary code, so opening
+someone else's experiment file would be unsafe. JSON can only be data, is
+readable and diffs cleanly on GitHub, and needs no dependency. Python writes
+floats as the shortest text that reads back identically, so samples round-trip
+exactly. Files are written with allow_nan=False so they are always strict JSON.
+
+## D-023: Files are untrusted input, validated in full on load (2026-11-30)
+The loader checks structure, types, finiteness, schema version, source type,
+measurement names and consistency (completed needs waveform, no error and exactly
+the requested measurements, failed needs an error and no measurements). Every
+failure is a ValueError. Missing keys are converted from KeyError. This puts the
+result-consistency check at the file boundary instead of in the constructor.
+
+## D-024: Reproduction compares with a tolerance, and reports mismatches (2026-11-30)
+Floating-point math can differ in the last bit between machines and library
+versions, so an exact comparison would reject valid reruns. Values agree if
+|saved - fresh| <= atol + rtol * |fresh|, defaults rtol 1e-9 and atol 1e-12. The
+absolute term covers samples near zero. Zero tolerance gives an exact comparison.
+A mismatch is a finding, so it is returned in a ReproductionReport with readable
+differences and not raised as an exception.
+
+## D-025: Schema version, source type tag, provenance-only metadata (2026-11-30)
+schema_version 1 lets future formats be told apart. The source carries a type tag
+("sine") so other waveforms can be added without breaking old files. Metadata
+records testrack, numpy and python versions for provenance. It has no timestamp,
+which keeps D-020, and the loader ignores it.
+
+## D-026: Saving never overwrites by default (2026-11-30)
+save_experiment fails with FileExistsError unless overwrite=True, because a saved
+experiment is a record that should not be lost by accident. The JSON text is
+built before the file is opened, so a serialisation error leaves no partial file.

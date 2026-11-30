@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Data manager: save_experiment, load_experiment and reproduce_experiment
+  (JSON, schema version 1, strict validation on load)
 - Experiment engine: ExperimentDefinition, run_experiment, ExperimentResult
 - Simulated oscilloscope: OscilloscopeConfig and acquire (ideal sampler)
 - Waveform record type: immutable samples plus sample rate

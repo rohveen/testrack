@@ -5,6 +5,7 @@
 - [x] M2: Signal analysis basics (RMS, peak, peak-to-peak)
 - [x] M3: Simulated oscilloscope acquisition
 - [x] M4: Experiment definition and execution, vertical slice end to end
-- [ ] M5: Save and reproduce an experiment
+- [x] M5: Save and reproduce an experiment
+- [ ] M6: Usability: runnable example, README usage section, first plot
 - [ ] Later: FFT and frequency estimation, additional waveforms, reporting,
       physical instrument adapters (serial/SCPI), user interface decision
