@@ -56,3 +56,23 @@ ambiguous between maximum and largest magnitude.
 Records must be 1-D, non-empty and finite, otherwise ValueError, because a NaN
 would silently corrupt max, mean and every derived value. Results are Python
 floats so they serialise consistently when saved.
+
+## D-014: The oscilloscope samples a continuous-time source (2026-11-30)
+A source is a plain callable mapping times in seconds to volts. The scope chooses
+its own sample times, as a real scope does, which makes aliasing real and
+testable. No base class until a second kind of source exists.
+
+## D-015: Waveform is a separate immutable module (2026-11-30)
+Analysis, data management and reporting will all use Waveform, and none of them
+should depend on the oscilloscope. Samples are copied and read-only. Equality is
+by identity because dataclass equality on NumPy arrays raises an error.
+
+## D-016: SineConfig.voltage_at, with generate_sine delegating to it (2026-11-30)
+One copy of the formula. The existing generator tests verified the refactor.
+It exposes a tension: sample_rate_hz describes the generator's digital output but
+is ignored by voltage_at. Recorded in TODO.md and to be resolved with the
+instrument core, not patched now.
+
+## D-017: Ideal oscilloscope, aliasing allowed (2026-11-30)
+No noise, quantisation, bandwidth limit, vertical range or trigger. The scope does
+not enforce Nyquist, because real scopes alias. A test pins the aliasing behaviour.
