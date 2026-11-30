@@ -92,3 +92,9 @@ def test_invalid_config_is_rejected(overrides):
 def test_invalid_num_samples_is_rejected(n):
     with pytest.raises(ValueError):
         generate_sine(make_config(), num_samples=n)
+
+
+def test_voltage_at_evaluates_at_arbitrary_times():
+    # f = 250 Hz: quarter cycle at t = 1 ms, half cycle at t = 2 ms
+    x = make_config(amplitude_v=2.0).voltage_at([0.0, 0.001, 0.002])
+    np.testing.assert_allclose(x, [0.0, 2.0, 0.0], atol=1e-12)

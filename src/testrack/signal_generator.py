@@ -4,6 +4,7 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+from numpy.typing import ArrayLike
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,16 @@ class SineConfig:
                 f"({nyquist_hz} Hz), got {self.frequency_hz!r}"
             )
 
+    def voltage_at(self, t: ArrayLike) -> np.ndarray:
+        """Return the instantaneous voltage in volts at times t (seconds).
+
+        amplitude * sin(2 * pi * frequency * t + phase). Evaluates the waveform
+        at any times and does not use sample_rate_hz.
+        """
+        t = np.asarray(t, dtype=np.float64)
+        phase = 2.0 * math.pi * self.frequency_hz * t + self.phase_rad
+        return self.amplitude_v * np.sin(phase)
+
 
 def generate_sine(config: SineConfig, num_samples: int) -> np.ndarray:
     """Return num_samples voltage samples of the configured sine wave.
@@ -56,6 +67,4 @@ def generate_sine(config: SineConfig, num_samples: int) -> np.ndarray:
         raise ValueError(f"num_samples must be >= 1, got {num_samples!r}")
 
     n = np.arange(num_samples, dtype=np.float64)
-    t = n / config.sample_rate_hz
-    phase = 2.0 * math.pi * config.frequency_hz * t + config.phase_rad
-    return config.amplitude_v * np.sin(phase)
+    return config.voltage_at(n / config.sample_rate_hz)
