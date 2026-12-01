@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Example script examples/run_sine_experiment.py: run, save, reproduce and plot an experiment
+- Plotting: plot_result (optional matplotlib extra named plot)
 - Data manager: save_experiment, load_experiment and reproduce_experiment
   (JSON, schema version 1, strict validation on load)
 - Experiment engine: ExperimentDefinition, run_experiment, ExperimentResult

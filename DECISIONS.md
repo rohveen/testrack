@@ -133,3 +133,26 @@ which keeps D-020, and the loader ignores it.
 save_experiment fails with FileExistsError unless overwrite=True, because a saved
 experiment is a record that should not be lost by accident. The JSON text is
 built before the file is opened, so a serialisation error leaves no partial file.
+
+## D-027: Matplotlib is an optional extra, imported lazily (2026-12-01)
+The core package needs only NumPy (D-003). Plotting is the extra named plot:
+pip install -e ".[plot]". plot_result imports matplotlib inside the function and
+raises an ImportError that names the install command. Tests that need matplotlib
+skip themselves when it is absent.
+
+## D-028: Figures are built with Figure, not pyplot (2026-12-01)
+pyplot keeps global state, opens GUI windows and needs a backend. A Figure built
+directly has none of that, saves a PNG headlessly and is simple to test. The cost
+is no interactive window yet. Figure and axes backgrounds are set to white
+explicitly, so saved images do not depend on style defaults.
+
+## D-029: Examples are tested by running them (2026-12-01)
+tests/test_example.py runs the example script as a subprocess with the same Python,
+as a user would, so it cannot silently stop working. Generated files go to
+examples/output, which Git ignores. The example overwrites its previous output
+because it is meant to be rerun.
+
+## D-030: Failed results are plotted but labelled FAILED (2026-12-01)
+A failed result that still has a waveform is plotted with a FAILED label and its
+error, so it cannot be mistaken for a valid measurement. A result with no waveform
+cannot be plotted and raises ValueError.

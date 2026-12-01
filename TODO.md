@@ -1,7 +1,7 @@
 # TODO
 
 ## Next
-- M6: runnable example, README usage section, first plot
+- M7: frequency estimation and FFT (functions that take a Waveform)
 
 ## Later
 - Additional waveforms (square and others), optional DC offset
@@ -16,6 +16,7 @@
 - Atomic saves (write a temporary file, then rename) so a crash cannot leave a
   half-written experiment file
 - Content equality for Waveform and ExperimentResult, if a use appears
+- Plotting: several traces, spectra, interactive display, experiment reports
 
 ## Known issues
 - SineConfig.sample_rate_hz is meaningless for voltage_at, which is analog
@@ -25,6 +26,10 @@
   last-bit floating-point differences. Reproduction on a different machine or
   NumPy version has not been tested
 - The metadata block in saved files is written but not read
+- Plot tests check the data and the text, not the look. The appearance has only
+  been checked by eye on one machine
+- The example tests start Matplotlib and a subprocess, which adds several seconds
+  to the test run
 - Version string is defined in both pyproject.toml and src/testrack/__init__.py
 - num_samples and record_length are not capped. Very large values allocate large
   arrays (8 bytes per sample)

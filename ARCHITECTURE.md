@@ -13,6 +13,8 @@ reproduced by rerunning the definition.
 - src/testrack/oscilloscope.py: OscilloscopeConfig and acquire
 - src/testrack/experiment.py: ExperimentDefinition, ExperimentResult, run_experiment
 - src/testrack/data_manager.py: save, load and reproduce experiments
+- src/testrack/plotting.py: plot_result (optional matplotlib extra)
+- examples/run_sine_experiment.py: runnable end-to-end example
 - tests/: pytest tests
 
 ## Module dependencies
@@ -20,6 +22,7 @@ reproduced by rerunning the definition.
 - oscilloscope: waveform
 - experiment: signal_generator, oscilloscope, signal_analysis, waveform
 - data_manager: experiment, signal_generator, oscilloscope, waveform
+- plotting: experiment (matplotlib is imported lazily and is an optional extra)
 - Higher-level modules import lower-level ones, never the reverse. The
   oscilloscope does not import the generator. It accepts any callable that maps
   times to volts. Only the experiment module knows which source is used.
@@ -124,6 +127,17 @@ ExperimentDefinition (SineConfig + OscilloscopeConfig + measurement names)
 - Samples are stored as JSON text, roughly 20 bytes each, so very long records
   produce large files.
 
+### Plotting (src/testrack/plotting.py)
+- plot_result(result) returns a matplotlib Figure: voltage (V) against time (ms),
+  the experiment name as the title, and the measurements in a text box.
+- A failed result that has a waveform is plotted and labelled FAILED with its error.
+  A result without a waveform, or a non-result, raises ValueError. Missing
+  matplotlib raises an ImportError that names the install command.
+- Figures are built with matplotlib.figure.Figure, not pyplot, so there is no global
+  state or GUI window. Save with fig.savefig(path).
+- examples/run_sine_experiment.py exercises the whole chain: run, save, load,
+  reproduce and plot. tests/test_example.py runs it as a subprocess.
+
 ## Validation approach
 Analytical reference cases: fs/4 sine samples, cosine from a quarter-cycle phase
 shift, RMS = A / sqrt(2) over whole cycles, RMS with DC offset, a hand-calculated
@@ -137,6 +151,7 @@ values and checking that reproduction detects it.
 - Instrument core: common interface, identification, connect/disconnect, configuration, errors
 - Signal analysis, remaining: frequency estimate, FFT and spectral analysis
 - Data manager, remaining: compact storage for long records, other export formats
-- Reporting: summaries, graphs, reports
+- Plotting, remaining: spectra, several traces, interactive display
+- Reporting: summaries and experiment reports
 
 Component boundaries and interfaces will be documented here as each is implemented.
